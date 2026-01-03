@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProFit | Financial Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard-wrapper">
+        <header>
+            <h1><i class="fa-solid fa-wallet"></i> ProFit Tracker</h1>
+            <div class="user-profile">
+                <span id="user-name">Guest User</span>
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+
+                <button class="theme-btn" onclick="toggleTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="stats-container">
+            <div class="card stat-card income">
+                <div class="stat-info">
+                    <p>Total Income</p>
+                    <h2 id="total-income">₹0.00</h2>
+                </div>
+                <div class="icon-box income-bg">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                </div>
+            </div>
+
+            <div class="card stat-card expense">
+                <div class="stat-info">
+                    <p>Total Expenses</p>
+                    <h2 id="total-expense">₹0.00</h2>
+                </div>
+                <div class="icon-box expense-bg">
+                    <i class="fa-solid fa-arrow-trend-down"></i>
+                </div>
+            </div>
+
+            <div class="card stat-card balance">
+                <div class="stat-info">
+                    <p>Net Balance</p>
+                    <h2 id="net-balance">₹0.00</h2>
+                </div>
+                <div class="icon-box balance-bg">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+
+            <div class="left-col">
+                <div class="card form-card">
+                    <h3>Add New Transaction</h3>
+                    <div class="form-group">
+                        <div class="input-wrap">
+                            <label>Description</label>
+                            <input type="text" id="desc" placeholder="e.g. Website Design Project">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-wrap">
+                                <label>Amount (₹)</label>
+                                <input type="number" id="amount" placeholder="0.00">
+                            </div>
+                            <div class="input-wrap">
+                                <label>Type</label>
+                                <select id="type">
+                                    <option value="income">Income (+)</option>
+                                    <option value="expense">Expense (-)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="addTransaction()" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i> Add Transaction
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Analytics</h3>
+                    <div class="chart-container">
+                        <canvas id="chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <div class="card history-card">
+                    <h3>Recent Transactions</h3>
+                    <div class="table-responsive">
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="text-right">Amount</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <ul id="history-list" class="list-unstyled">
+                            </ul>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

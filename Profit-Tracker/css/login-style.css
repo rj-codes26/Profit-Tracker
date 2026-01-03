@@ -1,0 +1,283 @@
+/* Variables (Same as Dashboard) */
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --bg-light: #f1f5f9;
+    --white: #ffffff;
+    --text-grey: #64748b;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2f3 0%, #e0e7ff 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.brand-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.brand-header h1 {
+    color: #1e293b;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.brand-header h1 i {
+    color: var(--primary);
+}
+
+.brand-header p {
+    color: var(--text-grey);
+    font-size: 0.9rem;
+}
+
+/* Auth Card */
+.auth-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Toggle Buttons */
+.toggle-btn-box {
+    width: 100%;
+    margin: 0 auto 30px;
+    position: relative;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+    border-radius: 30px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-around;
+    padding: 5px;
+    border: 1px solid #e2e8f0;
+}
+
+.toggle-btn {
+    padding: 10px 30px;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    outline: none;
+    position: relative;
+    font-weight: 500;
+    color: var(--text-grey);
+    transition: color 0.3s;
+    z-index: 1;
+    flex: 1;
+}
+
+#btn {
+    top: 5px;
+    left: 5px;
+    position: absolute;
+    width: calc(50% - 5px);
+    height: calc(100% - 10px);
+    background: var(--white);
+    border-radius: 25px;
+    transition: .5s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Form Styles */
+.input-group {
+    top: 100px;
+    position: absolute;
+    width: 280px;
+    transition: .5s;
+}
+
+/* Positioning Forms for Slide Effect */
+#login {
+    left: 30px; /* Adjust based on padding */
+    width: calc(100% - 60px);
+    position: relative;
+    top: 0;
+}
+
+#register {
+    left: 450px; /* Initially hidden to the right */
+    width: calc(100% - 60px);
+    position: absolute;
+    top: 100px; /* Match toggle height offset */
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 0;
+    margin: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    transition: border-bottom 0.3s;
+}
+
+.input-field:focus-within {
+    border-bottom: 1px solid var(--primary);
+}
+
+.input-field i {
+    color: var(--text-grey);
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+.input-field input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    cursor: pointer;
+    display: block;
+    margin: 25px auto 10px;
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    outline: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+}
+
+.check-box {
+    margin: 15px 0 10px;
+    color: var(--text-grey);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.forgot-pass {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.forgot-pass a {
+    color: var(--text-grey);
+    text-decoration: none;
+}
+
+.forgot-pass a:hover {
+    color: var(--primary);
+}
+
+/* LOGIN PAGE DARK MODE */
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); /* डार्क ग्रेडिएंट */
+    --white: #1e293b;
+    --text-grey: #cbd5e1;
+}
+
+body.dark-mode .brand-header h1 {
+    color: #f8fafc;
+}
+
+body.dark-mode .toggle-btn-box {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+body.dark-mode #btn {
+    background: #334155;
+}
+
+body.dark-mode .input-field input {
+    color: #fff;
+}
+
+.theme-toggle-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.theme-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f8fafc;
+}
+
+body.dark-mode .brand-header h1,
+body.dark-mode .brand-header p {
+    color: #f8fafc;
+}
+
+body.dark-mode .auth-card {
+    background-color: #1e293b; 
+    color: #fff;
+}
+
+body.dark-mode .input-field i {
+    color: #cbd5e1;
+}
+
+body.dark-mode .input-field input {
+    color: #fff;
+}
+
+.theme-toggle-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.theme-btn {
+    background: rgba(255, 255, 255, 0.5); 
+    border: none;
+    color: #4f46e5;
+    padding: 10px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.theme-btn:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
